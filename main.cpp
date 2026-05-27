@@ -14,12 +14,31 @@ int main()
     float notas[20][5];
     float media[20];
     int qtdDisciplinas;
+    int opcaoInicial;
 
     // Processamento
 
     // LEITURA DE ALUNOS (Commit 1)
     cout << "=== SISTEMA DE NOTAS v4.0 ===" << endl;
+    cout << "1 - Novo relatório" << endl;
+    cout << "2 - Ver relatório salvo" << endl;
+    cout << "Escolha uma opção: " << endl;
+    cin >> opcaoInicial;
 
+    // LEITURA DE ARQUIVO (Commit 5)
+    if (opcaoInicial == 2) {
+        ifstream leitura("relatorio.txt");
+        if (leitura.is_open()) {
+            string linha;
+            cout << "\n";
+            while (getline(leitura, linha)){
+                cout << linha << endl;
+            }            leitura.close();
+        } else{
+            cout << "Nenhum relatório encontrado" << endl;
+        }
+        return 0;
+    }
     do
     {
         cout << "Quantidade de Alunos (1 a 20): ";
@@ -108,7 +127,7 @@ int main()
                 arquivo << "Reprovado" << endl;
             }
         }
-        arquivo << "\nResumo: " << aprovados << " Aprovados, " << recuperacao << " Em Recuperação, " << reprovados << " ooooooffReprovados." << endl;
+        arquivo << "\nResumo: " << aprovados << " Aprovados, " << recuperacao << " Em Recuperação, " << reprovados << " Reprovados." << endl;
         arquivo.close();
         cout << "\nRelatório salvo em relatorio.txt" << endl;
     }
