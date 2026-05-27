@@ -1,0 +1,5 @@
+=== RELATÓRIO ===
+laraMédia: 7.8 - Aprovado
+pereiraMédia: 8.2 - Aprovado
+
+Resumo: 2 Aprovados, 0 Em Recuperação, 0 Reprovados.
