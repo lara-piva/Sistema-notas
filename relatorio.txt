@@ -1,5 +1,7 @@
-=== RELATÓRIO ===
-laraMédia: 8 - Aprovado
-pereiraMédia: 8 - Aprovado
+Data do relatorio: Wed Jun 03 08:42:26 2026
 
-Resumo: 2 Aprovados, 0 Em Recuperação, 0 Reprovados.
+=== RELATÓRIO ===
+LaraMédia: 8 - Aprovado
+PereiraMédia: 6.5 - Recuperação
+
+Resumo: 1 Aprovados, 1 Em Recuperação, 0 Reprovados.

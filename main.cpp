@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <string>
 #include <fstream>
+#include <ctime>
 using namespace std;
 
 int main()
@@ -23,7 +24,7 @@ int main()
     cout << "1 - Novo relatório" << endl;
     cout << "2 - Ver relatório salvo" << endl;
     cout << "3 - Sobre o sistema" << endl;
-    cout << "Escolha uma opção: " << endl;
+    cout << "Escolha uma opção: ";
     cin >> opcaoInicial;
 
     // LEITURA DE ARQUIVO (Commit 5)
@@ -55,20 +56,13 @@ int main()
         cout << "Desenvolvimento por: Lara Piva" << endl;
         cout << "Turma: LOPAL 2026 - SENAI-SP\n"
              << endl;
+        return 0;
     }
-    else if (opcaoInicial != 1)
+    do
     {
-        cout << "\nOpção invalida! Tente novamente.\n"
-             << endl;
-    }
-    while(opcaoInicial != 1);
-    cout << "\n";
-    do {
         cout << "Quantidade de Alunos (1 a 20): ";
         cin >> qtdAlunos;
-    }
-    while (qtdAlunos < 1 || qtdAlunos > 20)
-        ;
+    } while (qtdAlunos < 1 || qtdAlunos > 20);
 
     cin.ignore();
 
@@ -126,7 +120,7 @@ int main()
         else
         {
             cout << "Recuperação" << endl;
-            recuperacao++;
+            reprovados++;
         }
     }
     cout << "\nResumo: " << aprovados << " aprovados, " << recuperacao << " em recuperação, " << reprovados << " reprovados" << endl;
@@ -135,6 +129,11 @@ int main()
     ofstream arquivo("relatorio.txt");
     if (arquivo.is_open())
     {
+        // TAREFA 2
+        time_t agora = time(0);
+        char *dataHora = ctime(&agora);
+        arquivo << "Data do relatorio: " << dataHora << endl;
+
         arquivo << "=== RELATÓRIO ===" << endl;
         for (int i = 0; i < qtdAlunos; i++)
         {
