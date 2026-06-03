@@ -22,28 +22,53 @@ int main()
     cout << "=== SISTEMA DE NOTAS v4.0 ===" << endl;
     cout << "1 - Novo relatório" << endl;
     cout << "2 - Ver relatório salvo" << endl;
+    cout << "3 - Sobre o sistema" << endl;
     cout << "Escolha uma opção: " << endl;
     cin >> opcaoInicial;
 
     // LEITURA DE ARQUIVO (Commit 5)
-    if (opcaoInicial == 2) {
+    if (opcaoInicial == 2)
+    {
         ifstream leitura("relatorio.txt");
-        if (leitura.is_open()) {
+        if (leitura.is_open())
+        {
             string linha;
             cout << "\n";
-            while (getline(leitura, linha)){
+            while (getline(leitura, linha))
+            {
                 cout << linha << endl;
-            }            leitura.close();
-        } else{
+            }
+            leitura.close();
+        }
+        else
+        {
             cout << "Nenhum relatório encontrado" << endl;
         }
         return 0;
     }
-    do
+
+    // EXIBIÇÃO DO "SOBRE O SISTEMA"
+    else if (opcaoInicial == 3)
     {
+        cout << "\n=== SOBRE ===" << endl;
+        cout << "Sistema de Notas v4.1" << endl;
+        cout << "Desenvolvimento por: Lara Piva" << endl;
+        cout << "Turma: LOPAL 2026 - SENAI-SP\n"
+             << endl;
+    }
+    else if (opcaoInicial != 1)
+    {
+        cout << "\nOpção invalida! Tente novamente.\n"
+             << endl;
+    }
+    while(opcaoInicial != 1);
+    cout << "\n";
+    do {
         cout << "Quantidade de Alunos (1 a 20): ";
         cin >> qtdAlunos;
-    } while (qtdAlunos < 1 || qtdAlunos > 20);
+    }
+    while (qtdAlunos < 1 || qtdAlunos > 20)
+        ;
 
     cin.ignore();
 
@@ -118,7 +143,7 @@ int main()
             {
                 arquivo << "Aprovado" << endl;
             }
-            else if (media[i >= 5])
+            else if (media[i] >= 5)
             {
                 arquivo << "Recuperação" << endl;
             }
